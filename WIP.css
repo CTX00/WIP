@@ -1,0 +1,99 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+.container{
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: navy;
+}
+.input-box{
+    position: absolute;
+    width: 200px;
+    max-width: 500px;;
+}
+
+.input-box input{
+    width: 100%;
+    height: 65px;
+    padding: 0px 20px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    outline: none;
+    transition: border-color 0.3s;
+    color: #fff;
+    background: transparent;
+}
+
+button {
+    position: absolute;
+   border: 1.5px solid #ccc;
+   outline: none;
+   border-radius: 5px;
+   cursor: pointer;
+   transform: translateY(-50%);
+   background: transparent;
+   bottom: -55px;
+   color: white;
+   right: 0.05px;
+    padding: 2px 8px;
+
+}
+
+button:hover {
+    background: black;
+    border-color: #fff;
+    transition: all 0.3s ease-in-out;
+}
+
+button img {
+    width: 20px;
+    filter: invert(1);
+}
+
+
+.input-box input:focus{
+    border-color: #777;
+}
+
+.input-box input::placeholder{
+    color: #fff;
+}
+
+@media (max-width: 600px) {
+    .input-box {
+        width: 150px;
+    }
+
+    .input-box input {
+        height: 50px;
+        font-size: 14px;
+    }
+
+    button {
+        right: 30px;
+        bottom: -20px;
+    }
+
+    button img {
+        width: 16px;
+    }
+}
+
+#message{
+    position: absolute;
+    bottom: -30px;
+    color: #fff;
+    font-size: 13px;
+    display: none;
+}
+
+::placeholder{
+    font-size: 13px;
+}
+

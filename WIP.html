@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="WIP.css">
+   
+</head>
+<body>
+    <div class="container">
+        <div class="input-box">
+            <input type="password"  id="password" placeholder="Password">
+            
+
+            <a href="C:\Users\Wale Donald\OneDrive\Documents\WIP\success.html">
+                <button type="submit">Login</button>
+            </a>
+
+            <p id="message">Password is</p>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+
+        const passwordInput = document.getElementById('password');
+        const message = document.getElementById('message');
+
+        passwordInput.addEventListener('input', function() {
+            const passwordValue = passwordInput.value;
+
+            if (passwordValue.length === 0) {
+                message.textContent = 'Password is';
+            } else if (passwordValue.length < 8) {
+                message.textContent = 'Password is weak (minimum 8 characters)';
+                passwordInput.style.borderColor = "red";
+                message.style.color = "red";
+            } else if (!/[A-Z]/.test(passwordValue)) {
+                message.textContent = 'Password must contain at least one uppercase letter';
+                 passwordInput.style.borderColor = "red";
+                message.style.color = "red";
+            } else if (!/[a-z]/.test(passwordValue)) {
+                message.textContent = 'Password must contain at least one lowercase letter';
+                 passwordInput.style.borderColor = "red";
+                message.style.color = "red";
+            } else if (!/[0-9]/.test(passwordValue)) {
+                message.textContent = 'Password must contain at least one digit';
+                 passwordInput.style.borderColor = "red";
+                message.style.color = "red";
+            } else if (!/[!@#$%^&*(),.?":{}|<>]/.test(passwordValue)) {
+                message.textContent = 'Password must contain at least one special character';
+                 passwordInput.style.borderColor = "red";
+                message.style.color = "red";
+            } else {
+                message.textContent = 'Password is strong';
+                passwordInput.style.borderColor = "lightgreen";
+                message.style.color = "lightgreen";
+            }
+
+            var pass = document.getElementById("password")
+            if(pass.value.length >0){
+                message.style.display = "block";
+            } else {
+                message.style.display = "none";
+            }
+           
+            if(message.textContent === 'Password is strong'){
+                message.style.color = "lightgreen";
+            } else {
+                message.style.color = "red";
+            }
+
+            if(passwordValue.length === 0){
+                passwordInput.style.borderColor = "#ccc";
+            }
+        });
+
+
+    </script>
+
+
+</body>
+</html>
